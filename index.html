@@ -1,177 +1,256 @@
-<!DOCTYPE html>
-<html lang="mg">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitana Tsara - Fixed Input</title>
-    <style>
-        :root { --red: #ff3131; --dark: #0a0a0a; --card: #161616; --grey: #222; --text: #ffffff; --green: #2ecc71; --blue: #3498db; --pink: #ff79c6; }
-        body { background: var(--dark); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
-        .container { max-width: 450px; margin: auto; padding: 15px; padding-bottom: 120px; text-align: center; }
-        .page { display: none; } .active { display: block; }
-        
-        /* INPUT SECTION */
-        .card { background: var(--card); border-radius: 20px; padding: 20px 15px; border: 1px solid #333; margin-bottom: 20px; position: relative; z-index: 1; }
-        .label { font-size: 0.8rem; color: #888; margin-bottom: 10px; display: block; text-align: left; font-weight: bold; }
-        .input-box { background: rgba(0,0,0,0.5); padding: 18px; border-radius: 12px; margin-bottom: 15px; font-size: 1.8rem; border: 2px solid #444; color: var(--text); cursor: pointer; font-family: 'Courier New', monospace; letter-spacing: 2px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
-        .selected { border-color: var(--red); box-shadow: 0 0 10px var(--red); background: rgba(255,49,49,0.05); }
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/assets/styles-CDOe5oht.css" data-precedence="default"/><title>BOSS BET</title><meta name="theme-color" content="#f5efe6"/><meta name="description" content="BOSS BET — prédictions Aviator, Jet X, Cosmo X et REDY."/><meta property="og:title" content="BOSS BET"/><meta property="og:description" content="Prédictions Aviator, Jet X, Cosmo X et REDY."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><link rel="modulepreload" href="/assets/index-B3PMUjSS.js"/><link rel="modulepreload" href="/assets/rolldown-runtime-CbXtAM7H.js"/><link rel="modulepreload" href="/assets/useNavigate-CXqOci-H.js"/><link rel="modulepreload" href="/assets/music-provider-Dbnjo-gV.js"/><link rel="modulepreload" href="/assets/routes-CYqrjTxI.js"/><link rel="modulepreload" href="/assets/button-D0DuvhWJ.js"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="icon" type="image/png" href="/favicon.png"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
 
-        /* KEYPAD SECTION - FIXED INTERACTION */
-        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: relative; z-index: 10; }
-        .key { background: var(--grey); padding: 22px; border-radius: 12px; border: none; color: var(--text); font-weight: bold; font-size: 1.5rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        .key:active { background: #444; transform: scale(0.95); }
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
 
-        .btn-v { width: 100%; background: var(--red); color: white; border: none; padding: 20px; border-radius: 15px; font-weight: bold; font-size: 1.3rem; margin-top: 20px; cursor: pointer; z-index: 10; position: relative; }
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
 
-        /* RESULT & HISTORIQUE */
-        .p-item { background: white; border-radius: 20px; padding: 20px; margin-bottom: 15px; text-align: left; color: #111; position: relative; border-left: 10px solid; }
-        .p-time { font-size: 2.2rem; font-weight: 900; font-family: 'Courier New', monospace; color: #000; }
-        .p-score { position: absolute; top: 15px; right: 15px; text-align: right; }
-        .p-percent { font-size: 1.4rem; font-weight: 900; display: block; }
-        .p-vals { display: flex; justify-content: space-between; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px; font-weight: bold; }
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
 
-        /* NAVIGATION FIXED */
-        nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 450px; background: #0d0d0d; display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #222; z-index: 100; }
-        .nav-i { font-size: 1.8rem; cursor: pointer; opacity: 0.3; color: white; padding: 10px; }
-        .nav-active { opacity: 1; color: var(--red); }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div id="p-home" class="page active">
-            <h1 style="color:var(--red); letter-spacing:3px;">VITANA TSARA</h1>
-            <div class="card">
-                <span class="label">LERA (HH:MM)</span>
-                <div id="box-time" class="input-box selected" onclick="mifidy('time')">00 : 00</div>
-                <span class="label">COTE AMBONY (Ex: 5.10)</span>
-                <div id="box-cote" class="input-box" onclick="mifidy('cote')">0.00</div>
-                
-                <div class="keypad">
-                    <button class="key" onclick="press('1')">1</button>
-                    <button class="key" onclick="press('2')">2</button>
-                    <button class="key" onclick="press('3')">3</button>
-                    <button class="key" onclick="press('4')">4</button>
-                    <button class="key" onclick="press('5')">5</button>
-                    <button class="key" onclick="press('6')">6</button>
-                    <button class="key" onclick="press('7')">7</button>
-                    <button class="key" onclick="press('8')">8</button>
-                    <button class="key" onclick="press('9')">9</button>
-                    <button class="key" onclick="press('.')">.</button>
-                    <button class="key" onclick="press('0')">0</button>
-                    <button class="key" onclick="mamafa()">⌫</button>
-                </div>
-                <button class="btn-v" onclick="hikajy()">ANALYZER SIGNAL</button>
-            </div>
-        </div>
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
 
-        <div id="p-result" class="page">
-            <h2 style="color:var(--green)">🎯 VINAVINA VOALOHANY</h2>
-            <div id="prediction-list"></div>
-            <button class="btn-v" style="background:#333;" onclick="go('p-home', 'nav-home')">HIVERINA</button>
-        </div>
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
 
-        <div id="p-history" class="page">
-            <h2 style="color:var(--pink)">📜 HISTORIQUE RECENT</h2>
-            <div id="history-list"></div>
-        </div>
-    </div>
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
 
-    <nav>
-        <div id="nav-home" class="nav-i nav-active" onclick="go('p-home', 'nav-home')">🏠</div>
-        <div id="nav-target" class="nav-i" onclick="go('p-result', 'nav-target')">🎯</div>
-        <div id="nav-hist" class="nav-i" onclick="go('p-history', 'nav-hist')">📜</div>
-    </nav>
+	#lovable-badge-text {
+		line-height: 1;
+	}
 
-    <script>
-        let focus = 'time', tData = "", cData = "", historyData = [];
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
 
-        function go(pId, nId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-i').forEach(n => n.classList.remove('nav-active'));
-            document.getElementById(pId).classList.add('active');
-            if(nId) document.getElementById(nId).classList.add('nav-active');
-            if(pId === 'p-history') renderHistory();
-            window.scrollTo(0,0);
-        }
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
 
-        function mifidy(t) { 
-            focus = t; 
-            document.getElementById('box-time').classList.toggle('selected', t==='time'); 
-            document.getElementById('box-cote').classList.toggle('selected', t==='cote'); 
-        }
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
 
-        function press(v) { 
-            if(focus==='time' && tData.length < 4) tData += v; 
-            else if(focus==='cote' && cData.length < 8) cData += v; 
-            renderInput(); 
-        }
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
 
-        function mamafa() { 
-            if(focus==='time') tData = tData.slice(0, -1); 
-            else cData = cData.slice(0, -1); 
-            renderInput(); 
-        }
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
 
-        function renderInput() {
-            let tv = tData.length >= 3 ? tData.slice(0, 2) + " : " + tData.slice(2) : (tData || "00 : 00");
-            document.getElementById('box-time').innerText = tv;
-            document.getElementById('box-cote').innerText = cData || "0.00";
-        }
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
 
-        function hikajy() {
-            if(!tData || !cData) return alert("Fenoy ny lera sy ny côte!");
-            const list = document.getElementById('prediction-list');
-            list.innerHTML = ""; 
-            
-            let val = parseFloat(cData);
-            let timeBase = parseInt(tData);
+	#lovable-badge-close:focus {
+		outline: none;
+	}
 
-            for(let i=1; i<=3; i++) {
-                let seed = (val * (i + 0.73)) + (timeBase / (i + 0.19));
-                let noise = Math.abs(Math.sin(seed) * 100);
-                let confidence = Math.floor(45 + (noise % 53)); 
-                
-                let d = new Date();
-                let wait = Math.floor((noise % 8) + (i * 6));
-                d.setMinutes(d.getMinutes() + wait);
-                let hourStr = d.getHours().toString().padStart(2,'0') + ":" + d.getMinutes().toString().padStart(2,'0');
-                let secStr = (Math.floor(noise*10)%60).toString().padStart(2,'0');
-                let fullTime = hourStr + ":" + secStr;
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
 
-                let r = (1.90 + (noise / 45)).toFixed(2);
-                let g = (4.50 + (noise / 12)).toFixed(2);
-                let p = (confidence > 85) ? (80 + noise).toFixed(2) : (18.00 + (noise * 1.2)).toFixed(2);
-                
-                let label, col;
-                if(confidence > 85) { label="TOP SIGNAL"; col="#2ecc71"; }
-                else if(confidence > 65) { label="BON MOMENT"; col="#9b59b6"; }
-                else { label="PRUDENCE"; col="#3498db"; r="1.18"; g="1.35"; p="2.10"; }
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
 
-                let itemHTML = `
-                    <div class="p-item" style="border-left-color:${col}">
-                        <div class="p-score">
-                            <span style="font-size:0.7rem; font-weight:800; color:${col}">${label}</span>
-                            <span class="p-percent" style="color:${col}">${confidence}%</span>
-                        </div>
-                        <span class="p-time">${fullTime}</span>
-                        <div class="p-vals">
-                            <span style="color:var(--red)">❤️ x${r}</span>
-                            <span style="color:#666">🖤 x${g}</span>
-                            <span style="color:var(--pink)">💖 x${p}</span>
-                        </div>
-                    </div>`;
-                
-                list.innerHTML += itemHTML;
-                historyData.unshift({html: itemHTML});
-            }
-            if(historyData.length > 20) historyData = historyData.slice(0, 20);
-            go('p-result', 'nav-target');
-        }
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
 
-        function renderHistory() {
-            const hList = document.getElementById('history-list');
-            hList.innerHTML = historyData.length > 0 ? historyData.map(h => h.html).join('') : "<p style='opacity:0.5; margin-top:50px;'>Tsy mbola misy historique.</p>";
-        }
-    </script>
-</body>
-</html>
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<script defer src="/__l5e/events.1851fa895e86309c.js" data-artifact-kind="dwl_content_hash" data-artifact-id="3398a58bb3d6ba3c706b957f0273711e364c6ec3d8abaa6b56c91c27f74730df" data-commit-sha="60159998048fd4460fb0698cc123a7c677e3a2d8" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF82NnlnNTBlYWVqOG1ndDdwMzg4emh0d2Y0ZyIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiIzMzk4YTU4YmIzZDZiYTNjNzA2Yjk1N2YwMjczNzExZTM2NGM2ZWMzZDhhYmFhNmI1NmM5MWMyN2Y3NDczMGRmIiwiY29tbWl0X3NoYSI6IjYwMTU5OTk4MDQ4ZmQ0NDYwZmIwNjk4Y2MxMjNhN2M2NzdlM2EyZDgiLCJleHAiOjE3OTg4ODM5NjN9.pe7Fs39amnBR67y2i7pa7BQvW9QE9Af_JRfFb8N3q3s" data-autocapture="1" data-consent="1"></script><meta name="twitter:title" content="BOSS BET"><meta name="twitter:description" content="Prédictions Aviator, Jet X, Cosmo X et REDY."><meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/W2RcZZDVZ0WMhtYYNKDxq7AjvfI3/social-images/social-1796178561100-thumbnail.webp"><meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/W2RcZZDVZ0WMhtYYNKDxq7AjvfI3/social-images/social-1796178561100-thumbnail.webp"></head><body><!--$--><main class="legacy-shell "><iframe id="legacy-app" src="/app.html" title="BOSS BET" allow="autoplay"></iframe></main><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><audio preload="metadata"></audio><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-B3PMUjSS.js","/assets/rolldown-runtime-CbXtAM7H.js","/assets/useNavigate-CXqOci-H.js","/assets/music-provider-Dbnjo-gV.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-B3PMUjSS.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-CYqrjTxI.js","/assets/button-D0DuvhWJ.js"]}}},matches:$R[10]=[$R[11]={i:"__root__",u:1796291963201,s:"success",ssr:!0},$R[12]={i:"",u:1796291963201,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-B3PMUjSS.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
+<aside
+	id="lovable-badge"
+	role="complementary"
+	dir="ltr"
+	lang="en"
+	aria-label="Edit with Lovable">
+	<a
+		id="lovable-badge-cta" 
+		target="_blank" 
+		href="https://lovable.dev/projects/lovp_66yg50eaej8mgt7p388zhtwf4g?utm_source=lovable-badge"
+		rel="noopener nofollow"
+		aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"/>
+      <stop offset=".394" stop-color="#FE3F21"/>
+      <stop offset=".608" stop-color="#F858BC"/>
+      <stop offset=".929" stop-color="#575ECF"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+</span>
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button 
+		id="lovable-badge-close"
+		aria-label="Dismiss"
+		title="Dismiss"
+		type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
+		</svg>
+	</button>
+</aside>
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
+</script>
+</body></html>
